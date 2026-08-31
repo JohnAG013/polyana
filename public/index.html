@@ -66,45 +66,110 @@
         <div class="feed-header" id="feed-header">Загрузка ленты...</div>
         <div id="feed"></div>
       </div>
+
       <div id="view-profile" style="display:none">
-        <div class="profile-card"><div class="profile-header" id="profile-header-content"></div>
-          <div class="profile-stats"><div><div class="profile-stat-num" id="profile-posts-count">0</div><div class="profile-stat-label">Постов</div></div></div></div>
+        <div class="profile-card">
+          <div class="profile-header" id="profile-header-content"></div>
+          <div class="profile-stats">
+            <div>
+              <div class="profile-stat-num" id="profile-posts-count">0</div>
+              <div class="profile-stat-label">Постов</div>
+            </div>
+          </div>
+        </div>
         <div class="feed-header" id="profile-header">Мои публикации</div>
         <div id="profile-feed"></div>
       </div>
+
       <div id="view-user" style="display:none">
-        <div class="profile-card"><div class="profile-header" id="user-header-content"></div>
-          <div class="profile-stats"><div><div class="profile-stat-num" id="user-posts-count">0</div><div class="profile-stat-label">Постов</div></div></div></div>
+        <div class="profile-card">
+          <div class="profile-header" id="user-header-content"></div>
+          <div class="profile-stats">
+            <div>
+              <div class="profile-stat-num" id="user-posts-count">0</div>
+              <div class="profile-stat-label">Постов</div>
+            </div>
+          </div>
+        </div>
         <div class="feed-header" id="user-header">Публикации</div>
         <div id="user-feed"></div>
       </div>
+
       <div id="view-settings" style="display:none">
-        <div class="settings-section"><h3>Ваш профиль</h3>
-          <form class="profile-form" id="form-profile"><label>Псевдоним</label>
-            <input type="text" id="profile-nick" placeholder="Как вас называть?" maxlength="30"><label>Аватарка</label>
-            <div id="avatar-preview-wrap"></div><input type="file" id="profile-avatar-file" accept="image/*" style="max-width:280px">
-            <button type="submit" class="btn-save">Сохранить</button><div class="pwd-msg" id="profile-msg"></div></form></div>
-        <div class="settings-section"><h3>Безопасность</h3>
-          <form class="pwd-form" id="form-pwd"><label>Текущий пароль</label>
-            <input type="password" id="pwd-old" placeholder="Текущий пароль" required><label>Новый пароль</label>
+        <div class="settings-section">
+          <h3>👤 Ваш профиль</h3>
+          <form class="profile-form" id="form-profile">
+            <label>Псевдоним</label>
+            <input type="text" id="profile-nick" placeholder="Как вас называть?" maxlength="30">
+            <label>Статус / Настроение</label>
+            <input type="text" id="profile-status" placeholder="Например: ☕ Пью кофе или 🌲 На прогулке" maxlength="30">
+            <label>Аватарка</label>
+            <div id="avatar-preview-wrap"></div>
+            <input type="file" id="profile-avatar-file" accept="image/*" style="max-width:320px">
+            <button type="submit" class="btn-save">Сохранить</button>
+            <div class="pwd-msg" id="profile-msg"></div>
+          </form>
+        </div>
+
+        <div class="settings-section">
+          <h3>🎨 Оформление</h3>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-title">Ночная Поляна 🌙</div>
+              <div class="toggle-desc">Переключить интерфейс на тёмную лесную тему</div>
+            </div>
+            <span class="toggle-switch">
+              <input type="checkbox" id="theme-dark">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>🔒 Приватность</h3>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-title">Скрывать посты от гостей</div>
+              <div class="toggle-desc">Неавторизованные не увидят ваши публикации</div>
+            </div>
+            <span class="toggle-switch">
+              <input type="checkbox" id="privacy-guests">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>🔑 Безопасность</h3>
+          <form class="pwd-form" id="form-pwd">
+            <label>Текущий пароль</label>
+            <input type="password" id="pwd-old" placeholder="Текущий пароль" required>
+            <label>Новый пароль</label>
             <input type="password" id="pwd-new" placeholder="Минимум 6 символов" required>
-            <button type="submit" class="btn-save">Сохранить</button><div class="pwd-msg" id="pwd-msg"></div></form></div>
-        <div class="settings-section"><h3>Приватность</h3>
-          <label class="privacy-row"><input type="checkbox" id="privacy-guests"><div><div class="privacy-label">Скрывать посты от гостей</div><div class="privacy-desc">Неавторизованные не увидят ваши публикации</div></div></label></div>
-        <div class="settings-section"><h3>О проекте</h3>
+            <button type="submit" class="btn-save">Сохранить</button>
+            <div class="pwd-msg" id="pwd-msg"></div>
+          </form>
+        </div>
+
+        <div class="settings-section">
+          <h3>ℹ️ О проекте</h3>
           <div class="about-mission">Поляна — уютная соцсеть без алгоритмов и токсичности.<br>Просто люди, лес и тишина. 🌿</div>
-          <div class="about-version">Поляна v0.2.0</div>
+          <div class="about-version">Поляна v0.3.0</div>
           <div class="support-links">
             <a href="#" class="support-link" onclick="alert('Boosty: boosty.to/polyana');return false">💰 Поддержать на Boosty</a>
-            <a href="#" class="support-link" onclick="alert('BTC: 1A1zP1...\nUSDT: Txxx...');return false">🪙 Криптокошелёк</a></div></div>
+            <a href="#" class="support-link" onclick="alert('BTC: 1A1zP1...\nUSDT: Txxx...');return false">🪙 Криптокошелёк</a>
+          </div>
+        </div>
+
         <button class="btn-logout-settings" id="btn-logout-settings">Выйти из аккаунта</button>
       </div>
     </div>
+
     <div class="sidebar">
       <div class="sidebar-card">
-        <button class="sidebar-btn active" id="nav-feed">Лента</button>
-        <button class="sidebar-btn" id="nav-profile">Мой профиль</button>
-        <button class="sidebar-btn" id="nav-settings">Настройки</button>
+        <button class="sidebar-btn active" id="nav-feed">🌲 Лента</button>
+        <button class="sidebar-btn" id="nav-profile">👤 Мой профиль</button>
+        <button class="sidebar-btn" id="nav-settings">⚙️ Настройки</button>
       </div>
     </div>
   </div>

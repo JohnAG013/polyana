@@ -37,6 +37,7 @@ db.exec(`
     role TEXT DEFAULT 'user',
     nickname TEXT DEFAULT '',
     avatar_url TEXT DEFAULT '',
+    status_text TEXT DEFAULT '',
     is_private INTEGER DEFAULT 0,
     last_seen DATETIME,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -44,7 +45,7 @@ db.exec(`
 `);
 
 const userCols = db.prepare("PRAGMA table_info(users)").all().map(c => c.name);
-for (const [col, def] of [['role', "'user'"], ['nickname', "''"], ['avatar_url', "''"], ['is_private', '0'], ['last_seen', 'NULL']]) {
+for (const [col, def] of [['role', "'user'"], ['nickname', "''"], ['avatar_url', "''"], ['status_text', "''"], ['is_private', '0'], ['last_seen', 'NULL']]) {
   if (!userCols.includes(col)) db.exec(`ALTER TABLE users ADD COLUMN ${col} TEXT DEFAULT ${def}`);
 }
 
@@ -338,6 +339,7 @@ function userObj(u) {
     role: u.role,
     nickname: u.nickname || '',
     avatar_url: u.avatar_url || '',
+    status_text: u.status_text || '',
     is_private: u.is_private || 0,
     is_online: !!isOnline,
     created_at: u.created_at
@@ -393,16 +395,17 @@ app.post('/api/change-password', requireAuth, async (req, res) => {
 
 app.post('/api/profile/update', requireAuth, uploadAvatar.single('avatar'), handleMulterError, (req, res) => {
   try {
-    const { nickname } = req.body;
+    const { nickname, status_text } = req.body;
     const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
     if (!user) return res.status(404).json({ error: 'Не найден' });
     const nn = (nickname !== undefined ? nickname : user.nickname) || '';
+    const st = (status_text !== undefined ? censorText(status_text.trim()) : user.status_text) || '';
     let avUrl = user.avatar_url || '';
     if (req.file) {
       if (user.avatar_url) { const p = path.join(ROOT, user.avatar_url); if (fs.existsSync(p)) fs.unlinkSync(p); }
       avUrl = '/uploads/' + req.file.filename;
     }
-    db.prepare('UPDATE users SET nickname = ?, avatar_url = ? WHERE id = ?').run(nn, avUrl, user.id);
+    db.prepare('UPDATE users SET nickname = ?, status_text = ?, avatar_url = ? WHERE id = ?').run(nn, st, avUrl, user.id);
     res.json({ message: 'OK', user: userObj(db.prepare('SELECT * FROM users WHERE id = ?').get(user.id)) });
   } catch (e) { console.error(e); res.status(500).json({ error: 'Ошибка' }); }
 });

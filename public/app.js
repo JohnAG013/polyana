@@ -498,6 +498,29 @@ function openUserProfile(id) {
     } catch (_) { $fh.textContent = 'Ошибка загрузки'; }
   }
 
+  // ═══════ Тёма (Светлая / Ночная Поляна) ═══════
+
+  function applyTheme(isDark) {
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  if (localStorage.getItem('theme') === 'dark') {
+    applyTheme(true);
+  }
+
+  var $td = $('theme-dark');
+  if ($td) {
+    $td.addEventListener('change', function () {
+      applyTheme(this.checked);
+    });
+  }
+
   // ═══════ Профиль (свой) ═══════
 
   async function loadProfile() {
@@ -505,19 +528,20 @@ function openUserProfile(id) {
     pf.innerHTML = '';
     ph.innerHTML = '<span class="spinner"></span>...';
     try {
-      // Используем /api/users/:id вместо фильтрации всей ленты
       var r = await fetch(API + '/users/' + CU.id, { headers: authHeaders() });
       var d = await r.json();
       var u = d.user;
       var posts = d.posts || [];
 
       var nick = u.nickname || '';
+      var statusHtml = u.status_text ? '<div class="user-status-badge">' + esc(u.status_text) + '</div>' : '';
       $('profile-header-content').innerHTML = av(u.avatar_url, u.email, 'lg') +
         '<div><div class="profile-email">' + (nick ? esc(nick) : esc(u.email)) + '</div>' +
         (nick ? '<div class="post-email">' + esc(u.email) + '</div>' : '') +
-        '<div class="profile-date">На Поляне с ' + fmtDate(u.created_at) + '</div>' +
+        statusHtml +
+        '<div class="profile-date">На Поляне с ' + fmtDate(u.created_at) + ' · ' +
         (u.is_online ? '<span class="online-text">● В сети</span>' : '') +
-        '</div>';
+        '</div></div>';
 
       $('profile-posts-count').textContent = posts.length;
 
@@ -552,6 +576,8 @@ function openUserProfile(id) {
         ? '<span class="online-badge"></span> <span class="online-text">В сети</span>'
         : '<span class="offline-text">Не в сети</span>';
 
+      var statusHtml = u.status_text ? '<div class="user-status-badge">' + esc(u.status_text) + '</div>' : '';
+
       var friendBtn = '';
       if (!isOwnProfile && CU) {
         var fr = await fetch(API + '/friends/status?friend_id=' + u.id, { headers: authHeaders() });
@@ -570,6 +596,7 @@ function openUserProfile(id) {
         (nick ? esc(nick) : esc(u.email)) +
         '</div>' +
         (nick ? '<div class="post-email">' + esc(u.email) + '</div>' : '') +
+        statusHtml +
         '<div class="profile-date">На Поляне с ' + fmtDate(u.created_at) + ' · ' + onlineHtml + '</div>' +
         friendBtn +
         '</div>';
@@ -614,10 +641,11 @@ function openUserProfile(id) {
 
   function loadSettings() {
     $('profile-nick').value = CU.nickname || '';
+    $('profile-status').value = CU.status_text || '';
     $('avatar-preview-wrap').innerHTML = av(CU.avatar_url, CU.email, 'lg');
     $('profile-avatar-file').value = '';
-    // Загрузить текущую настройку приватности
     $('privacy-guests').checked = CU.is_private === 1;
+    $('theme-dark').checked = localStorage.getItem('theme') === 'dark';
   }
 
   $('form-profile').addEventListener('submit', async function (e) {
@@ -627,6 +655,7 @@ function openUserProfile(id) {
     msg.innerHTML = '<span class="spinner"></span>...';
     var fd = new FormData();
     fd.append('nickname', $('profile-nick').value.trim());
+    fd.append('status_text', $('profile-status').value.trim());
     var f = $('profile-avatar-file').files[0];
     if (f) fd.append('avatar', f);
     try {
@@ -721,6 +750,7 @@ function openUserProfile(id) {
     localStorage.setItem('userEmail', CU.email);
     localStorage.setItem('userRole', CU.role || 'user');
     localStorage.setItem('userNickname', CU.nickname || '');
+    localStorage.setItem('userStatusText', CU.status_text || '');
     localStorage.setItem('userAvatarUrl', CU.avatar_url || '');
     localStorage.setItem('userIsPrivate', CU.is_private || 0);
     if (CU.created_at) localStorage.setItem('userCreatedAt', CU.created_at);
@@ -745,6 +775,7 @@ function openUserProfile(id) {
         email: em,
         role: localStorage.getItem('userRole') || 'user',
         nickname: localStorage.getItem('userNickname') || '',
+        status_text: localStorage.getItem('userStatusText') || '',
         avatar_url: localStorage.getItem('userAvatarUrl') || '',
         is_private: Number(localStorage.getItem('userIsPrivate')) || 0,
         created_at: localStorage.getItem('userCreatedAt') || ''
