@@ -1,0 +1,6 @@
+node_modules/
+database/polyana.db
+database/polyana.db-wal
+database/polyana.db-shm
+uploads/
+.env

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Поляна — уютная соцсеть без алгоритмов и токсичности. Просто люди, лес и тишина.">
+<meta name="theme-color" content="#4a7a3e">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<title>Поляна — уютная соцсеть</title>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">Поляна 🌿</div>
+    <div class="auth-subtitle">Уютная соцсеть в лесу</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Вход</button>
+      <button class="auth-tab" data-tab="register">Регистрация</button>
+    </div>
+    <form id="form-login" class="auth-form">
+      <input type="email" id="login-email" placeholder="Email" required>
+      <input type="password" id="login-pass" placeholder="Пароль" required>
+      <button type="submit" class="btn-primary">Войти</button>
+      <div class="auth-error" id="login-error"></div>
+    </form>
+    <form id="form-register" class="auth-form" style="display:none">
+      <input type="email" id="reg-email" placeholder="Email" required>
+      <input type="password" id="reg-pass" placeholder="Пароль (мин. 6 символов)" required>
+      <button type="submit" class="btn-primary">Зарегистрироваться</button>
+      <div class="auth-error" id="reg-error"></div>
+    </form>
+  </div>
+</div>
+
+<div id="main-screen">
+  <div class="header">
+    <div class="header-left">
+      <a href="#" class="header-logo" id="btn-logo">Поляна 🌿</a>
+      <span class="header-user" id="header-email"></span>
+    </div>
+    <div class="header-right">
+      <button class="btn-notif" id="btn-notif">🔔 <span id="notif-count">0</span></button>
+    </div>
+  </div>
+
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-header">Уведомления</div>
+    <div id="notif-list"></div>
+  </div>
+
+  <div class="page">
+    <div class="content">
+      <div id="view-feed">
+        <div class="post-form-card">
+          <h3>Что нового на Поляне?</h3>
+          <textarea class="post-textarea" id="post-text" placeholder="Расскажите что-нибудь хорошее..."></textarea>
+          <div class="post-form-actions">
+            <button type="button" class="btn-attach">📎 Файл<input type="file" id="post-file" accept="image/*,video/*"></button>
+            <span class="file-label" id="file-label"></span>
+            <button type="button" class="btn-publish" id="btn-publish">Опубликовать</button>
+          </div>
+          <div class="post-form-msg" id="post-msg"></div>
+        </div>
+        <div class="feed-header" id="feed-header">Загрузка ленты...</div>
+        <div id="feed"></div>
+      </div>
+      <div id="view-profile" style="display:none">
+        <div class="profile-card"><div class="profile-header" id="profile-header-content"></div>
+          <div class="profile-stats"><div><div class="profile-stat-num" id="profile-posts-count">0</div><div class="profile-stat-label">Постов</div></div></div></div>
+        <div class="feed-header" id="profile-header">Мои публикации</div>
+        <div id="profile-feed"></div>
+      </div>
+      <div id="view-user" style="display:none">
+        <div class="profile-card"><div class="profile-header" id="user-header-content"></div>
+          <div class="profile-stats"><div><div class="profile-stat-num" id="user-posts-count">0</div><div class="profile-stat-label">Постов</div></div></div></div>
+        <div class="feed-header" id="user-header">Публикации</div>
+        <div id="user-feed"></div>
+      </div>
+      <div id="view-settings" style="display:none">
+        <div class="settings-section"><h3>Ваш профиль</h3>
+          <form class="profile-form" id="form-profile"><label>Псевдоним</label>
+            <input type="text" id="profile-nick" placeholder="Как вас называть?" maxlength="30"><label>Аватарка</label>
+            <div id="avatar-preview-wrap"></div><input type="file" id="profile-avatar-file" accept="image/*" style="max-width:280px">
+            <button type="submit" class="btn-save">Сохранить</button><div class="pwd-msg" id="profile-msg"></div></form></div>
+        <div class="settings-section"><h3>Безопасность</h3>
+          <form class="pwd-form" id="form-pwd"><label>Текущий пароль</label>
+            <input type="password" id="pwd-old" placeholder="Текущий пароль" required><label>Новый пароль</label>
+            <input type="password" id="pwd-new" placeholder="Минимум 6 символов" required>
+            <button type="submit" class="btn-save">Сохранить</button><div class="pwd-msg" id="pwd-msg"></div></form></div>
+        <div class="settings-section"><h3>Приватность</h3>
+          <label class="privacy-row"><input type="checkbox" id="privacy-guests"><div><div class="privacy-label">Скрывать посты от гостей</div><div class="privacy-desc">Неавторизованные не увидят ваши публикации</div></div></label></div>
+        <div class="settings-section"><h3>О проекте</h3>
+          <div class="about-mission">Поляна — уютная соцсеть без алгоритмов и токсичности.<br>Просто люди, лес и тишина. 🌿</div>
+          <div class="about-version">Поляна v0.2.0</div>
+          <div class="support-links">
+            <a href="#" class="support-link" onclick="alert('Boosty: boosty.to/polyana');return false">💰 Поддержать на Boosty</a>
+            <a href="#" class="support-link" onclick="alert('BTC: 1A1zP1...\nUSDT: Txxx...');return false">🪙 Криптокошелёк</a></div></div>
+        <button class="btn-logout-settings" id="btn-logout-settings">Выйти из аккаунта</button>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <button class="sidebar-btn active" id="nav-feed">Лента</button>
+        <button class="sidebar-btn" id="nav-profile">Мой профиль</button>
+        <button class="sidebar-btn" id="nav-settings">Настройки</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
