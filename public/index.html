@@ -112,8 +112,12 @@
             <label>Статус / Настроение</label>
             <input type="text" id="profile-status" placeholder="Например: ☕ Пью кофе или 🌲 На прогулке" maxlength="30">
             <label>Аватарка</label>
-            <div id="avatar-preview-wrap"></div>
-            <input type="file" id="profile-avatar-file" accept="image/*" style="max-width:320px">
+            <div class="avatar-upload-row">
+              <div id="avatar-preview-wrap"></div>
+              <button type="button" class="btn-choose-avatar" onclick="document.getElementById('profile-avatar-file').click()">📷 Выбрать фото</button>
+              <input type="file" id="profile-avatar-file" accept="image/*" style="display:none">
+              <span class="file-label" id="avatar-file-label"></span>
+            </div>
             <button type="submit" class="btn-save">Сохранить</button>
             <div class="pwd-msg" id="profile-msg"></div>
           </form>

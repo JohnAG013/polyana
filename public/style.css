@@ -252,17 +252,17 @@ textarea:focus {
   margin-left: 4px;
 }
 
-/* ═══════ Раскладка (ВК-стиль: меню слева, посты шире) ═══════ */
+/* ═══════ Раскладка (ВК-стиль: меню слева под логотипом, посты во всю ширину) ═══════ */
 .page {
-  max-width: 980px;
+  max-width: 1200px;
   margin: 68px auto 35px;
   display: flex;
-  gap: 24px;
-  padding: 0 16px;
+  gap: 28px;
+  padding: 0 28px;
   flex-direction: row;
 }
 
-.sidebar { width: 185px; flex-shrink: 0; }
+.sidebar { width: 180px; flex-shrink: 0; }
 
 .sidebar-card {
   background: transparent;
@@ -298,6 +298,33 @@ textarea:focus {
 .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .avatar-sm { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .avatar-lg { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+
+.avatar-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btn-choose-avatar {
+  background: var(--comment-bg);
+  color: var(--text-main);
+  border: 1.5px solid var(--input-border);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-choose-avatar:hover {
+  background: rgba(74, 122, 62, 0.12);
+  color: var(--primary-green);
+  border-color: var(--primary-green);
+  transform: translateY(-1px);
+}
 
 .avatar-ph {
   display: flex;

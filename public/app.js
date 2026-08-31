@@ -644,8 +644,17 @@ function openUserProfile(id) {
     $('profile-status').value = CU.status_text || '';
     $('avatar-preview-wrap').innerHTML = av(CU.avatar_url, CU.email, 'lg');
     $('profile-avatar-file').value = '';
+    if ($('avatar-file-label')) $('avatar-file-label').textContent = '';
     $('privacy-guests').checked = CU.is_private === 1;
     $('theme-dark').checked = localStorage.getItem('theme') === 'dark';
+  }
+
+  var $paf = $('profile-avatar-file');
+  if ($paf) {
+    $paf.addEventListener('change', function () {
+      var lbl = $('avatar-file-label');
+      if (lbl) lbl.textContent = this.files[0] ? this.files[0].name : '';
+    });
   }
 
   $('form-profile').addEventListener('submit', async function (e) {
